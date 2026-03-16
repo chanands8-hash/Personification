@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>擬人法樂園</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🌟</div>
+        <div>
+          <h1>擬人法樂園</h1>
+          <p>把事物寫得像人一樣，學習中文更有趣！</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="music-picker">
+          <span>🎼 音樂</span>
+          <select id="bgmSelect">
+            <option value="">不播放</option>
+            <option value="assets/bgm1.mp3">輕快冒險</option>
+            <option value="assets/bgm2.mp3">森林散步</option>
+            <option value="assets/bgm3.mp3">夢幻星空</option>
+          </select>
+        </label>
+        <button id="musicToggleBtn" class="ghost-btn" type="button">🎵 播放音樂</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="startScreen" class="screen active">
+        <div class="hero-card">
+          <div class="hero-art">☀️✨🌷</div>
+          <h2>歡迎來到擬人法樂園！</h2>
+          <p>幫小朋友找出把事物寫得像人一樣的句子，先選一個世界開始冒險吧！</p>
+          <p>答錯唔緊要，完成第一輪後，系統會自動安排錯題重溫，再挑戰一次！</p>
+          <button id="startBtn" class="primary-btn" type="button">開始遊戲</button>
+        </div>
+      </section>
+
+      <section id="worldScreen" class="screen">
+        <div class="hero-card">
+          <div class="hero-art">☁️🐶🏠</div>
+          <h2>選擇世界</h2>
+          <p>每個世界有 10 題，按你喜歡的主題開始。</p>
+          <p>完成一輪後，如有答錯題目，會自動進入錯題重溫。</p>
+
+          <div class="world-grid">
+            <button class="world-btn" type="button" data-world-id="nature-park">
+              <div class="world-icon">☁️</div>
+              <div class="world-name">自然村</div>
+              <div class="world-desc">太陽、月亮、風、雨、花草樹木</div>
+            </button>
+
+            <button class="world-btn" type="button" data-world-id="animal-town">
+              <div class="world-icon">🐶</div>
+              <div class="world-name">動物城</div>
+              <div class="world-desc">小鳥、小貓、青蛙、蝴蝶和其他動物</div>
+            </button>
+
+            <button class="world-btn" type="button" data-world-id="daily-island">
+              <div class="world-icon">🏠</div>
+              <div class="world-name">生活島</div>
+              <div class="world-desc">書包、時鐘、鉛筆、檯燈等日常用品</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="game-card">
+          <div class="status-row">
+            <div class="badge"><span id="currentWorldName">自然村</span></div>
+            <div class="badge">第 <span id="questionNo">1</span> / <span id="totalNo">10</span> 關</div>
+            <div class="badge">星星：<span id="score">0</span></div>
+          </div>
+
+          <div class="progress-wrap">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+
+          <div class="character-row">
+            <div class="character">🧚</div>
+            <div id="instruction" class="instruction">請找出擬人法句子。</div>
+          </div>
+
+          <div class="question-area">
+            <div class="question-image-wrap">
+              <img id="questionImage" class="question-image" src="assets/fallback.png" alt="題目圖片" />
+              <div id="imageOverlay" class="image-overlay hidden"></div>
+            </div>
+
+            <div id="questionText" class="question-text">下面哪一句是擬人法？</div>
+
+            <div id="options" class="options"></div>
+
+            <div id="feedback" class="feedback"></div>
+          </div>
+
+          <div class="action-row">
+            <button id="soundBtn" class="ghost-btn" type="button">🔊 朗讀題目</button>
+            <button id="backWorldBtn" class="ghost-btn" type="button">返回世界</button>
+            <button id="nextBtn" class="primary-btn hidden" type="button">下一頁</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="endScreen" class="screen">
+        <div class="hero-card">
+          <div class="hero-art">🌈⭐🎉</div>
+          <h2>你完成這個世界了！</h2>
+          <p id="finalText">你好叻！</p>
+          <p>如果第一輪有答錯，系統會先自動安排錯題重溫；完成重溫後，先會來到這個畫面。</p>
+
+          <div class="end-actions">
+            <button id="chooseWorldAgainBtn" class="ghost-btn" type="button">再選世界</button>
+            <button id="restartBtn" class="primary-btn" type="button">再玩一次</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
